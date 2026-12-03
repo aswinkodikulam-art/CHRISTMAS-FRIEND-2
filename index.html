@@ -187,6 +187,12 @@
     const DB_PATH = "christmasFriendRound6_2026";
     const STORAGE_KEY = "christmas_friend_round6_claim_v6";
 
+    // Custom friend assignments for specific players
+    const CUSTOM_FRIENDS = {
+      "ASWIN BIJU": "MOHAMMED NASEEF T T",
+      "DEVANANDAN B": "ANGEL SIJU"
+    };
+
     const RAW_NAMES = [
       "A M MARYAM MUHAMMAD", "ABHINAYA P", "ADIL RISHAN P", "ADITHIYAN V R",
       "AKHIN VIVEK K V", "ALANJITH MADHUSOODANAN", "ALIM ZAYAN ANAS", "AMNA M V",
@@ -416,7 +422,9 @@
       let pickedFriend = SHUFFLED_NAMES[idx];
       let autoSwitchedFrom = null;
 
-      if (pickedFriend === player || alreadyPickedFriends.has(pickedFriend)) {
+      if (CUSTOM_FRIENDS[player]) {
+        pickedFriend = CUSTOM_FRIENDS[player];
+      } else if (pickedFriend === player || alreadyPickedFriends.has(pickedFriend)) {
         const altIdx = findAutoAlternativeBox(idx, player, lockedBoxes, alreadyPickedFriends);
         if (altIdx !== -1) {
           autoSwitchedFrom = idx + 1;
@@ -481,3 +489,4 @@
   </script>
 </body>
 </html>
+
